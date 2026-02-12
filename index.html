@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <h1><i class="fas fa-folder-open"></i> File Manager</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="createNewFolder()">
+                    <i class="fas fa-plus"></i> New Folder
+                </button>
+                <button class="btn btn-secondary" onclick="createNewFile()">
+                    <i class="fas fa-file-plus"></i> New File
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs & Actions -->
+    <section class="breadcrumbs-section">
+        <div class="container">
+            <div class="breadcrumbs" id="breadcrumbs"></div>
+            <div class="bulk-actions">
+                <button class="btn btn-outline" onclick="selectAllItems()" id="selectBtn">
+                    <i class="fas fa-check-square"></i> Select All
+                </button>
+                <button class="btn btn-danger" onclick="deleteSelected()" id="deleteBtn" disabled>
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Folders Sidebar -->
+        <aside class="folders-sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-folder-tree"></i> Folders</h3>
+            </div>
+            <div class="folders-list" id="foldersList"></div>
+        </aside>
+
+        <!-- Files Grid -->
+        <section class="files-section">
+            <div class="files-header">
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid" title="Grid View">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list" title="List View">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+                <div class="stats">
+                    <span id="currentPath"></span>
+                    <span id="itemCount">12 items</span>
+                </div>
+            </div>
+            <div class="files-grid" id="filesGrid"></div>
+        </section>
+    </main>
+
+    <!-- Rename Modal -->
+    <div class="modal" id="renameModal">
+        <div class="modal-overlay" onclick="closeRenameModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Rename</h3>
+                <button class="modal-close" onclick="closeRenameModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="renameInput" class="form-input" placeholder="New name">
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeRenameModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveRename()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
